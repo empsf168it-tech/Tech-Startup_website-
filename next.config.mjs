@@ -1,20 +1,7 @@
 /** @type {import('next').NextConfig} */
-const isGithubActions = process.env.GITHUB_ACTIONS || false;
-
-let repo = '';
-if (isGithubActions) {
-  const repoEnv = process.env.GITHUB_REPOSITORY;
-  if (repoEnv) {
-    repo = repoEnv.split('/')[1];
-  }
-}
-
-const basePath = repo ? `/${repo}` : '';
-
 const nextConfig = {
   output: 'export',
-  basePath: basePath,
-  assetPrefix: basePath ? `${basePath}/` : undefined,
+  basePath: '/Tech-Startup_website-',
   trailingSlash: true,
   images: {
     remotePatterns: [
