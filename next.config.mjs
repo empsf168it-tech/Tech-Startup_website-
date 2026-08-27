@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  basePath: '/Tech-Startup_website-',
+  assetPrefix: './',
   trailingSlash: true,
   images: {
     remotePatterns: [
