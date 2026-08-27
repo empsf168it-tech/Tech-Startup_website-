@@ -1,40 +1,36 @@
-# CyberShield - a high-impact, cyberpunk-inspired Next.js Cybersecurity SaaS Website Template built for modern security startups, enterprise SaaS platforms, and tech innovators.
-#### Preview
+# NovaTech - Next-Generation Technology Solutions
 
- - [Demo](https://themewagon.github.io/cybershield/)
+NovaTech is a high-impact, modern Technology Startup & Digital Innovation platform built with Next.js, React, Tailwind CSS, and Lucide Icons.
 
-#### Download
- - [Download from ThemeWagon](https://themewagon.com/themes/cybershield/)
+## Features
+- **Modern Startup Aesthetics**: Deep dark neon theme, glassmorphism, dynamic previews.
+- **Standardized Hero Sections**: Unified layout across Home, About, Solutions, Contact, and Join pages.
+- **Bespoke Interactive Previews**: Customized live telemetry cards for each section.
+- **Comprehensive Solution Catalog**: AI & Automation, SaaS, Cloud Infrastructure, and Data Intelligence.
+- **Responsive Navigation & Single Unified Footer**.
 
 ## Getting Started
 
 1. Clone Repository
+```bash
+git clone https://github.com/empsf168it-tech/Tech-Startup_website-.git
 ```
-git clone https://github.com/themewagon/cybershield.git
-```
-2. Install Dependencies
-```
-npm i
-```
-3. Run the development server:
 
+2. Install Dependencies
+```bash
+npm install
+```
+
+3. Run Development Server
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-## Author 
-```
-Design and code is completely written by Codescandy and development team. 
+4. Build Static Site
+```bash
+npm run build
 ```
 
 ## License
-
- - Design and Code is Copyright &copy; <a href="https://codescandy.com/" target="_blank">Codescandy</a>
- - Licensed cover under [MIT]
- - Distributed by <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
+MIT License - NovaTech Platform
