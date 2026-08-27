@@ -1,0 +1,96 @@
+"use client"
+
+import { useState } from "react"
+import Link from "next/link"
+import { Menu, X, Shield } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { NavigationMenu, NavigationMenuList, NavigationMenuItem } from "@/components/ui/navigation-menu"
+
+export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  const navLinks = [
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
+    { label: "Solutions", href: "/services" },
+    { label: "Contact", href: "/contact" },
+  ]
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-primary/30">
+      <div className="max-w-7xl mx-auto px-4 lg:px-0">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-3 group">
+             <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+              <span className="text-xs font-semibold text-primary-foreground">NT</span>
+            </div>
+            <span className="font-semibold text-foreground">NovaTech</span>
+          </div>
+          </Link>
+
+          {/* Navigation Menu */}
+          <NavigationMenu>
+            <NavigationMenuList>
+              {navLinks.map((link) => (
+                <NavigationMenuItem key={link.label}>
+                  <Link href={link.href} className="font-normal text-lg text-foreground hidden lg:inline hover:text-primary px-3 py-2  ">
+                    {link.label}
+                  </Link>
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
+
+          {/* Right Section: CTA */}
+          <div className="hidden lg:flex items-center gap-4">
+            {/* CTA Button */}
+            <Link href="/join">
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-primary to-accent text-background font-semibold  rounded-full px-6  hover:shadow-lg  transition-all"
+              >
+                <Shield className="w-4 h-4" />
+                Get Started
+              </Button>
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 rounded-lg hover:bg-primary/10 transition-colors text-foreground"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-card/50 backdrop-blur-md border-t border-primary/30 py-4 space-y-3">
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="block px-4 py-2 text-sm font-medium text-foreground  hover:text-accent transition-colors rounded-lg hover:bg-primary/10"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="px-4 py-2 space-y-2">
+              <Link href="/join" className="w-full">
+                <Button
+                  size="sm"
+                  className="w-full bg-gradient-to-r from-primary to-accent text-background font-semibold  rounded-full"
+                >
+                  Get Started
+                </Button>
+              </Link>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  )
+}
